@@ -275,12 +275,12 @@ echo "$(date +'%Y-%m-%d %H:%M:%S') - Starting RTSP watchdog..." >> $LOG_FILE
 
 while true
 do
-    if [[ "$RTSP_ALT" == "standard" ]] ; then
-        check_rtsp
-    elif [[ "$RTSP_ALT" == "alternative" ]] ; then
+    if [[ "$RTSP_ALT" == "alternative" ]] ; then
         check_rtsp_alt
-    else
+    elif [[ "$RTSP_ALT" == "go2rtc" ]] ; then
         check_rtsp_go2rtc
+    else
+        check_rtsp
     fi
     check_rmm
     check_mqtt
