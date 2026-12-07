@@ -50,6 +50,19 @@
                         </td>
                     </tr>
                     <tr class="row">
+                        <td>Verified cloud TLS</td>
+                        <td>
+                            <label class="switch small">
+                                <input type="checkbox" data-key="TLS_BRIDGE"/>
+                                <span class="slider round"></span>
+                                <span class="switch-text"></span>
+                            </label>
+                            <span class="switch-description">
+                                Required for the Yi App since Yi's certificate change of November 2026. A local bridge (yi-tls-bridge) verifies Yi's servers on behalf of the old cloud client, using a key pair generated on this camera. Takes effect after a reboot.
+                            </span>
+                        </td>
+                    </tr>
+                    <tr class="row">
                         <td>Recording without Cloud</td>
                         <td>
                             <label class="switch small">

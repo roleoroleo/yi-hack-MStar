@@ -1,0 +1,18 @@
+#!/bin/bash
+
+set -e
+
+SCRIPT_DIR=$(cd `dirname $0` && pwd)
+cd $SCRIPT_DIR
+
+. ./config.yi-tls-bridge
+
+rm -rf ./_install
+
+if [ ! -f $MBEDTLS_ARCHIVE ]; then
+    wget $MBEDTLS_URL
+fi
+echo "$MBEDTLS_SHA256  $MBEDTLS_ARCHIVE" | sha256sum -c -
+
+rm -rf mbedtls-${MBEDTLS_VERSION}
+tar jxf $MBEDTLS_ARCHIVE
