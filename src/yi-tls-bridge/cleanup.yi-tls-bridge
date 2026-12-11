@@ -1,0 +1,10 @@
+#!/bin/bash
+
+SCRIPT_DIR=$(cd `dirname $0` && pwd)
+cd $SCRIPT_DIR
+
+. ./config.yi-tls-bridge
+
+rm -rf ./_install
+rm -rf mbedtls-${MBEDTLS_VERSION}
+rm -f $MBEDTLS_ARCHIVE

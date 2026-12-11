@@ -151,6 +151,9 @@ case $(get_config HTTPD_PORT) in
     *) HTTPD_PORT=$(get_config HTTPD_PORT) ;;
 esac
 
+# Verified TLS bridge for cloudAPI (no-op unless TLS_BRIDGE=yes and the cloud is enabled)
+$YI_HACK_PREFIX/script/yi-tls-bridge.sh start
+
 log "Starting yi processes" 1
 if [[ $(get_config DISABLE_CLOUD) == "no" ]] ; then
     (
