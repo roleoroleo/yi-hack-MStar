@@ -1,0 +1,32 @@
+#!/bin/bash
+
+set -e
+
+SCRIPT_DIR=$(cd `dirname $0` && pwd)
+cd $SCRIPT_DIR
+
+. ./config.yi-tls-bridge
+
+export CROSSPATH=/opt/yi/arm-linux-gnueabihf-4.8.3-201404/bin
+export PATH=${PATH}:${CROSSPATH}
+
+export CROSSPREFIX=arm-linux-gnueabihf-
+export CC=${CROSSPREFIX}gcc
+export AR=${CROSSPREFIX}ar
+export STRIP=${CROSSPREFIX}strip
+
+MBEDTLS_DIR=$SCRIPT_DIR/mbedtls-${MBEDTLS_VERSION}
+USER_CONFIG=$SCRIPT_DIR/mbedtls_user_config.h
+OPT="-std=gnu99 -Os -ffunction-sections -fdata-sections"
+
+make -C $MBEDTLS_DIR clean
+make -C $MBEDTLS_DIR -j $(nproc) lib CC=$CC AR=$AR \
+    CFLAGS="$OPT -DMBEDTLS_USER_CONFIG_FILE='\"$USER_CONFIG\"'"
+
+mkdir -p ./_install/bin
+$CC $OPT -Wall -Wextra -I$MBEDTLS_DIR/include \
+    -DMBEDTLS_USER_CONFIG_FILE="\"$USER_CONFIG\"" \
+    -o ./_install/bin/yi-tls-bridge yi-tls-bridge.c \
+    $MBEDTLS_DIR/library/libmbedtls.a $MBEDTLS_DIR/library/libmbedx509.a $MBEDTLS_DIR/library/libmbedcrypto.a \
+    -Wl,--gc-sections
+$STRIP ./_install/bin/yi-tls-bridge

@@ -1,0 +1,5 @@
+MBEDTLS_VERSION=3.6.2
+MBEDTLS_ARCHIVE=mbedtls-${MBEDTLS_VERSION}.tar.bz2
+MBEDTLS_URL=https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-${MBEDTLS_VERSION}/${MBEDTLS_ARCHIVE}
+# Published with the release: https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.2
+MBEDTLS_SHA256=8b54fb9bcf4d5a7078028e0520acddefb7900b3e66fec7f7175bb5b7d85ccdca

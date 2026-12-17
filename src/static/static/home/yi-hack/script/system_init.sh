@@ -16,8 +16,14 @@ if [ -f $ARCHIVE_FILE ]; then
 	rm $ARCHIVE_FILE
 fi
 
+# /home/app and /home/yi-hack share one filesystem: a hard link keeps the
+# original cloudAPI reachable under the bind mount without a second copy (~380 KB).
 if [ ! -f $YI_HACK_PREFIX/bin/cloudAPI_real ]; then
-	cp $YI_PREFIX/cloudAPI $YI_HACK_PREFIX/bin/cloudAPI_real
+	ln $YI_PREFIX/cloudAPI $YI_HACK_PREFIX/bin/cloudAPI_real
+elif [ ! $YI_PREFIX/cloudAPI -ef $YI_HACK_PREFIX/bin/cloudAPI_real ] && \
+     [ "$(md5sum < $YI_PREFIX/cloudAPI)" == "$(md5sum < $YI_HACK_PREFIX/bin/cloudAPI_real)" ]; then
+	# Copy left by an older version: replace it with a link.
+	ln -f $YI_PREFIX/cloudAPI $YI_HACK_PREFIX/bin/cloudAPI_real
 fi
 mount --bind $YI_HACK_PREFIX/bin/cloudAPI $YI_PREFIX/cloudAPI
 
