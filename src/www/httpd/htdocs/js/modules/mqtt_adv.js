@@ -15,7 +15,7 @@ APP.mqtt_adv = (function($) {
 
     function fetchConfigs() {
         loadingStatusElem = $('#loading-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text(_t("Loading..."));
 
         $.ajax({
             type: "GET",
@@ -50,7 +50,7 @@ APP.mqtt_adv = (function($) {
         let configs = {};
 
         saveStatusElem = $('#save-status');
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text(_t("Saving..."));
 
         $('.configs-switch input[type="text"]').each(function() {
             configs[$(this).attr('data-key')] = $(this).prop('value');
@@ -70,10 +70,10 @@ APP.mqtt_adv = (function($) {
             data: JSON.stringify(configs),
             dataType: "json",
             success: function(response) {
-                saveStatusElem.text("Saved");
+                saveStatusElem.text(_t("Saved"));
             },
             error: function(response) {
-                saveStatusElem.text("Error while saving");
+                saveStatusElem.text(_t("Error while saving"));
                 console.log('error', response);
             }
         });

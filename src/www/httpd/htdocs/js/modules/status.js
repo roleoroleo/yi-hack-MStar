@@ -43,8 +43,8 @@ APP.status = (function($) {
                     }
                 }
 
-                $('#local_ip').html(data.local_ip + "<input class=\"button-primary\" type=\"button\" id=\"button-static-ip-edit\" value=\"Edit\" style=\"margin-left:40px;\" onclick=\"window.location.href='?page=static_ip'\"/>");
-                $('#wlan_essid').html(data.wlan_essid + "<input class=\"button-primary\" type=\"button\" id=\"button-wifi-edit\" value=\"Edit\" style=\"margin-left:40px;\" onclick=\"window.location.href='?page=wifi'\"/>");
+                $('#local_ip').html(data.local_ip + "<input class=\"button-primary\" type=\"button\" id=\"button-static-ip-edit\" value=\"" + _t("Edit") + "\" style=\"margin-left:40px;\" onclick=\"window.location.href='?page=static_ip'\"/>");
+                $('#wlan_essid').html(data.wlan_essid + "<input class=\"button-primary\" type=\"button\" id=\"button-wifi-edit\" value=\"" + _t("Edit") + "\" style=\"margin-left:40px;\" onclick=\"window.location.href='?page=wifi'\"/>");
                 $('#uptime').text(String.format("%t", parseInt(data.uptime)));
                 $('#memory').text("" + data.free_memory + "/" + data.total_memory + " KB");
                 wifiStrength = parseInt(data.wlan_strength);
@@ -59,7 +59,7 @@ APP.status = (function($) {
                     $('#wlan_strength_percent').text(" " + wifiStrength.toString() + " %")
                 } else {
                     $('#wlan_strength').attr("src", "img/wlan_no_signal.png")
-                    $('#wlan_strength_percent').text(" No signal")
+                    $('#wlan_strength_percent').text(_t(" No signal"))
                 }
             },
             error: function(response) {

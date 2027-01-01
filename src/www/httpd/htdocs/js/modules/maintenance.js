@@ -6,7 +6,7 @@ APP.maintenance = (function($) {
 
     function init() {
         registerEventHandler();
-        setRebootStatus("Camera is online.");
+        setRebootStatus(_t("Camera is online."));
         getFwStatus();
     }
 
@@ -69,13 +69,13 @@ APP.maintenance = (function($) {
                 $('#button-load').attr("disabled", false);
             }
             var myText = xhr.response;
-            $('#text-load').text(myText);
+            $('#text-load').text(_t(myText));
         };
         xhr.send(formData);
     }
 
     function rebootCamera() {
-        var confirmation = confirm("Are you sure you want to reboot?");
+        var confirmation = confirm(_t("Are you sure you want to reboot?"));
         if (confirmation) {
             $('#button-reboot').attr("disabled", true);
             $.ajax({
@@ -87,7 +87,7 @@ APP.maintenance = (function($) {
                     $('#button-reboot').attr("disabled", false);
                 },
                 success: function(data) {
-                    setRebootStatus("Camera is rebooting.");
+                    setRebootStatus(_t("Camera is rebooting."));
                     waitForBoot();
                 },
                 complete: function() {
@@ -103,12 +103,12 @@ APP.maintenance = (function($) {
                 url: 'index.html',
                 cache: false,
                 success: function(data) {
-                    setRebootStatus("Camera is back online, redirecting to home.");
+                    setRebootStatus(_t("Camera is back online, redirecting to home."));
                     $('#button-reboot').attr("disabled", false);
                     window.location.href = "index.html";
                 },
                 error: function(data) {
-                    setRebootStatus("Waiting for the camera to come back online.");
+                    setRebootStatus(_t("Waiting for the camera to come back online."));
                 },
                 timeout: 3000,
             });
@@ -116,7 +116,7 @@ APP.maintenance = (function($) {
     }
 
     function resetCamera() {
-        var confirmation = confirm("Are you sure you want to reset?");
+        var confirmation = confirm(_t("Are you sure you want to reset?"));
         if (confirmation) {
             $('#button-reset').attr("disabled", true);
             $.ajax({
@@ -127,7 +127,7 @@ APP.maintenance = (function($) {
                     console.log('error', response);
                 },
                 success: function(data) {
-                    setResetStatus("Reset completed, reboot your camera.");
+                    setResetStatus(_t("Reset completed, reboot your camera."));
                 },
                 complete: function() {
                     $('#button-reset').attr("disabled", false);
@@ -138,7 +138,7 @@ APP.maintenance = (function($) {
 
     function upgradeFirmware() {
         $('#button-upgrade').attr("disabled", true);
-        setFwStatus("Firmware download in progress.");
+        setFwStatus(_t("Firmware download in progress."));
         $.ajax({
             type: "GET",
             url: 'cgi-bin/fw_upgrade.sh?get=upgrade',
@@ -146,7 +146,7 @@ APP.maintenance = (function($) {
                 console.log('error', response);
             },
             success: function(response) {
-                setFwStatus(response);
+                setFwStatus(_t(response));
                 waitForUpgrade();
             },
             complete: function () {
@@ -161,12 +161,12 @@ APP.maintenance = (function($) {
                 url: 'index.html',
                 cache: false,
                 success: function(data) {
-                    setFwStatus("Camera is upgrading.");
+                    setFwStatus(_t("Camera is upgrading."));
                     $('#button-upgrade').attr("disabled", false);
                     window.location.href = "index.html";
                 },
                 error: function(data) {
-                    setFwStatus("Waiting for the camera to come back online...");
+                    setFwStatus(_t("Waiting for the camera to come back online..."));
                 },
                 timeout: 3000,
             });
@@ -192,13 +192,13 @@ APP.maintenance = (function($) {
             dataType: "json",
             error: function(response) {
                 console.log('error', response);
-                setFwStatus("Error getting fw info");
+                setFwStatus(_t("Error getting fw info"));
             },
             success: function(data) {
                 if (data.local_fw) {
-                    setFwStatus("Installed: " + data.fw_version + " - Available: local SD");
+                    setFwStatus(_t("Installed: ") + data.fw_version + _t(" - Available: local SD"));
                 } else {
-                    setFwStatus("Installed: " + data.fw_version + " - Available: " + data.latest_fw);
+                    setFwStatus(_t("Installed: ") + data.fw_version + _t(" - Available: ") + data.latest_fw);
                 }
                 if ((data.fw_version == data.latest_fw) && (!data.local_fw)) {
                     $('#button-upgrade').attr("disabled", true);
@@ -209,22 +209,22 @@ APP.maintenance = (function($) {
 
     function umountSD() {
         $('#button-umount').attr("disabled", true);
-        $('input[type="text"][data-key="SD"]').prop('value', "Umount SD in progress...");
+        $('input[type="text"][data-key="SD"]').prop('value', _t("Umount SD in progress..."));
         $.ajax({
             type: "GET",
             url: 'cgi-bin/umount_sd.sh',
             error: function(response) {
                 console.log('error', response);
                 $('#button-umount').attr("disabled", false);
-                $('input[type="text"][data-key="SD"]').prop('value', "Failed");
+                $('input[type="text"][data-key="SD"]').prop('value', _t("Failed"));
             },
             success: function(response) {
                 $('#button-umount').attr("disabled", false);
                 if (response.error == "false") {
-                    $('input[type="text"][data-key="SD"]').prop('value', "Success, reboot the cam.");
+                    $('input[type="text"][data-key="SD"]').prop('value', _t("Success, reboot the cam."));
                 } else {
                     console.log('error', response);
-                    $('input[type="text"][data-key="SD"]').prop('value', "Failed");
+                    $('input[type="text"][data-key="SD"]').prop('value', _t("Failed"));
                 }
             }
         });

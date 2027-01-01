@@ -47,7 +47,7 @@ APP.live = (function($) {
         });
         $(document).on('click', '#button-live-stop', function(e) {
             stop();
-            setStatus('Stopped');
+            setStatus(_t('Stopped'));
         });
         $(document).on('click', '#button-live-audio', function(e) {
             toggleAudio();
@@ -91,7 +91,7 @@ APP.live = (function($) {
     }
 
     function updateAudioButton() {
-        $('#button-live-audio').val(audioEnabled ? 'Switch off audio' : 'Switch on audio');
+        $('#button-live-audio').val(audioEnabled ? _t('Switch off audio') : _t('Switch on audio'));
         video.muted = !audioEnabled;
     }
 
@@ -147,7 +147,7 @@ APP.live = (function($) {
         if (!running) {
             return;
         }
-        setStatus(reason + ' - retrying in ' + (RETRY_DELAY / 1000) + 's...');
+        setStatus(reason + _t(' - retrying in ') + (RETRY_DELAY / 1000) + 's...');
         retryTimer = setTimeout(function() {
             retryTimer = null;
             if (running) {
@@ -177,7 +177,7 @@ APP.live = (function($) {
     function startSnapshotFallback() {
         $('#live-video').hide();
         $('#live-img').show();
-        setStatus('Your browser does not support Media Source Extensions: showing snapshots');
+        setStatus(_t('Your browser does not support Media Source Extensions: showing snapshots'));
         var img = document.getElementById('live-img');
         var res = getRes();
 
@@ -262,7 +262,7 @@ APP.live = (function($) {
         var self = this;
         $('#live-img').hide();
         $('#live-video').show();
-        setStatus('Connecting...');
+        setStatus(_t('Connecting...'));
 
         this.ms = new MSE();
         if (window.ManagedMediaSource && this.ms instanceof window.ManagedMediaSource) {
@@ -325,7 +325,7 @@ APP.live = (function($) {
             stop();
             setStatus(e.message);
         } else {
-            this.fail((e && e.message) || 'Decoding error');
+            this.fail((e && e.message) || _t('Decoding error'));
         }
     };
 
@@ -344,7 +344,7 @@ APP.live = (function($) {
         }
         this.tracks = [this.video];
         this.audio = null;
-        this.note = ' - audio not available';
+        this.note = _t(' - audio not available');
         this.trySetup();
         return true;
     };
@@ -372,20 +372,20 @@ APP.live = (function($) {
             }
             var ctype = response.headers.get('content-type') || '';
             if (!response.ok) {
-                self.trackError(track, 'Server error ' + response.status);
+                self.trackError(track, _t('Server error ') + response.status);
                 return;
             }
             if (ctype.indexOf(track.kind === 'video' ? 'video/h264' : 'audio/aac') < 0) {
-                self.trackError(track, 'Unexpected response from cam');
+                self.trackError(track, _t('Unexpected response from cam'));
                 return;
             }
             if (track.kind === 'video') {
-                setStatus('Waiting for key frame...');
+                setStatus(_t('Waiting for key frame...'));
             }
             track.reader = response.body.getReader();
             self.read(track);
         })['catch'](function(err) {
-            self.trackError(track, 'Connection error');
+            self.trackError(track, _t('Connection error'));
         });
     };
 
@@ -396,7 +396,7 @@ APP.live = (function($) {
                 return;
             }
             if (result.done) {
-                self.trackError(track, 'Stream ended');
+                self.trackError(track, _t('Stream ended'));
                 return;
             }
             try {
@@ -414,7 +414,7 @@ APP.live = (function($) {
             }
             self.read(track);
         })['catch'](function(err) {
-            self.trackError(track, 'Connection lost');
+            self.trackError(track, _t('Connection lost'));
         });
     };
 
@@ -425,7 +425,7 @@ APP.live = (function($) {
         }
         if (this.sps === null && this.video.muxer === null && nal[0] === 0x40) {
             // 0x40 0x01 is an H.265 VPS: not playable through this path
-            throw fatalError('This stream is H.265: not supported by the web player, choose the low resolution');
+            throw fatalError(_t('This stream is H.265: not supported by the web player, choose the low resolution'));
         }
         var type = nal[0] & 0x1f;
         var isVcl = (type === 1 || type === 5);
@@ -481,7 +481,7 @@ APP.live = (function($) {
                 this.initVideo();
             } else if (!bytesEqual(track.muxer.sps, this.sps) || !bytesEqual(track.muxer.pps, this.pps)) {
                 // Parameters changed (e.g. resolution): restart cleanly
-                throw new Error('Stream parameters changed');
+                throw new Error(_t('Stream parameters changed'));
             }
             this.waitIdr = false;
         }
@@ -542,7 +542,7 @@ APP.live = (function($) {
         var mime = 'video/mp4; codecs="' + codec + '"';
 
         if (!MSE.isTypeSupported(mime)) {
-            throw fatalError('Codec ' + codec + ' not supported by this browser');
+            throw fatalError('Codec ' + codec + _t(' not supported by this browser'));
         }
         this.video.mime = mime;
         this.video.muxer = new Mp4Muxer({
@@ -559,7 +559,7 @@ APP.live = (function($) {
 
         var self = this;
         if (this.audio && this.audio.mime === null) {
-            setStatus('Waiting for audio...');
+            setStatus(_t('Waiting for audio...'));
             this.audioTimer = setTimeout(function() {
                 self.dropAudio('timeout');
             }, AUDIO_WAIT);
@@ -575,7 +575,7 @@ APP.live = (function($) {
         if (track.muxer === null) {
             var mime = 'audio/mp4; codecs="mp4a.40.' + frame.objectType + '"';
             if (!MSE.isTypeSupported(mime)) {
-                throw new Error('Audio codec not supported by this browser');
+                throw new Error(_t('Audio codec not supported by this browser'));
             }
             track.mime = mime;
             track.muxer = new Mp4Muxer({
@@ -617,19 +617,19 @@ APP.live = (function($) {
                 t.sb.mode = 'segments';
             }
         } catch (e) {
-            this.fail('Playback error');
+            this.fail(_t('Playback error'));
             return;
         }
         for (i = 0; i < this.tracks.length; i++) {
             (function(track) {
                 track.sb.addEventListener('updateend', function() { self.drain(track); });
-                track.sb.addEventListener('error', function() { self.fail('Playback error'); });
+                track.sb.addEventListener('error', function() { self.fail(_t('Playback error')); });
                 track.queue.unshift(track.muxer.initSegment());
                 self.drain(track);
             })(this.tracks[i]);
         }
 
-        setStatus('Live - ' + this.info + (this.audio ? ' - audio ' + this.audioInfo : '') + this.note);
+        setStatus('Live - ' + this.info + (this.audio ? _t(' - audio ') + this.audioInfo : '') + this.note);
 
         var p = video.play();
         if (p && p['catch']) {
@@ -637,13 +637,13 @@ APP.live = (function($) {
                 // Autoplay with sound blocked: play muted
                 if (!video.muted) {
                     video.muted = true;
-                    setStatus('Live - ' + self.info + ' - audio blocked by the browser, press Play');
+                    setStatus('Live - ' + self.info + _t(' - audio blocked by the browser, press Play'));
                     var p2 = video.play();
                     if (p2 && p2['catch']) {
                         p2['catch'](function() {});
                     }
                 } else {
-                    setStatus('Live - ' + self.info + ' (press Play)');
+                    setStatus('Live - ' + self.info + _t(' (press Play)'));
                 }
             });
         }
@@ -667,7 +667,7 @@ APP.live = (function($) {
             if (e.name === 'QuotaExceededError') {
                 try { sb.remove(0, Math.max(0, video.currentTime - 2)); } catch (e2) {}
             } else {
-                this.fail('Playback error');
+                this.fail(_t('Playback error'));
             }
         }
     };
@@ -754,7 +754,7 @@ APP.live = (function($) {
         this.nalStart = (nalStart >= 0) ? 0 : -1;
 
         if (this.buf.length > 4 * 1024 * 1024) {
-            throw new Error('Invalid stream');
+            throw new Error(_t('Invalid stream'));
         }
     };
 
@@ -811,7 +811,7 @@ APP.live = (function($) {
         this.buf = buf.slice(pos);
 
         if (this.buf.length > 64 * 1024) {
-            throw new Error('Invalid audio stream');
+            throw new Error(_t('Invalid audio stream'));
         }
     };
 

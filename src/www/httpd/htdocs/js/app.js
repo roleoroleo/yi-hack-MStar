@@ -11,5 +11,5 @@ var APP = (function() {
 })(jQuery);
 
 $(function() {
-    APP.init();
+    I18N.init(APP.init);
 });

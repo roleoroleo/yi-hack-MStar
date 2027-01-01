@@ -39,7 +39,11 @@ APP.global = (function($) {
             type: "GET",
             url: "pages/" + currentPage + ".html?nocache=" + Math.floor(Date.now() / 1000),
             success: function(data) {
-                $('#container').html(data);
+                var page = $('<div>').html(data);
+                I18N.translate(page[0]);
+                $('#container').empty().append(page.contents());
+                if ($('#header').length)
+                    document.title = hostname + " - " + $('#header').text();
                 initPageModule(currentPage);
             },
             error: function(response) {

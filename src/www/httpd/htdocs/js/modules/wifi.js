@@ -22,7 +22,7 @@ APP.wifi = (function($) {
         let configs = {};
 
         saveStatusElem = $('#save-wifi-status');
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text(_t("Saving..."));
 
         if ($('select[data-key="WIFI_ESSID"]').prop('value') == "Other...") {
             configs["WIFI_ESSID"] = $('input[type="text"][data-key="WIFI_ESSID_MANUAL"]').prop('value')
@@ -33,11 +33,11 @@ APP.wifi = (function($) {
         configs["WIFI_PASSWORD2"] = $('input[type="password"][data-key="WIFI_PASSWORD2"]').prop('value');
 
         if (configs["WIFI_ESSID"] == "") {
-            saveStatusElem.text("Not saved, essid is blank.");
+            saveStatusElem.text(_t("Not saved, essid is blank."));
         } else if (configs["WIFI_PASSWORD"] == "") {
-            saveStatusElem.text("Not saved, password is blank.");
+            saveStatusElem.text(_t("Not saved, password is blank."));
         } else if (configs["WIFI_PASSWORD"] == "" || configs["WIFI_PASSWORD"] != configs["WIFI_PASSWORD2"]) {
-            saveStatusElem.text("Not saved, passwords don't match.");
+            saveStatusElem.text(_t("Not saved, passwords don't match."));
         } else {
             var configData = JSON.stringify(configs);
             var escapedConfigData = configData.replace(/\\/g, "\\")
@@ -50,15 +50,15 @@ APP.wifi = (function($) {
                 dataType: "json",
                 success: function(response) {
                     if (!response || !response.error) {
-                        saveStatusElem.text("Not saved, generic error.");
+                        saveStatusElem.text(_t("Not saved, generic error."));
                     } else if (response.error == "true") {
-                        saveStatusElem.text("Not saved, passwords don't match.");
+                        saveStatusElem.text(_t("Not saved, passwords don't match."));
                     } else {
-                        saveStatusElem.text("Saved");
+                        saveStatusElem.text(_t("Saved"));
                     }
                 },
                 error: function(response) {
-                    saveStatusElem.text("Error while saving");
+                    saveStatusElem.text(_t("Error while saving"));
                     console.log('error', response);
                 }
             });
@@ -67,7 +67,7 @@ APP.wifi = (function($) {
 
     function updateWiFiPage() {
         loadingStatusElem = $('#loading-wifi-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text(_t("Loading..."));
 
         $.ajax({
             type: "GET",
@@ -82,7 +82,7 @@ APP.wifi = (function($) {
                         html += "<option value=\"" + data.wifi[i] + "\">" + data.wifi[i] + "</option>";
                     }
                 }
-                html += "<option value=\"Other...\">Other...</option>";
+                html += "<option value=\"Other...\">" + _t("Other...") + "</option>";
                 html += "</select>"
                 document.getElementById("select-container").innerHTML = html;
             },
@@ -93,7 +93,7 @@ APP.wifi = (function($) {
     }
 
     function toggleESSIDInput() {
-        if ($("#WIFI_ESSID option:selected" ).text() == "Other...") {
+        if ($("#WIFI_ESSID option:selected" ).val() == "Other...") {
             $('#input-container').show();
         } else {
             $('#input-container').hide();

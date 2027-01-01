@@ -16,7 +16,7 @@ APP.camera_settings = (function($) {
 
     function fetchConfigs() {
         loadingStatusElem = $('#loading-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text(_t("Loading..."));
 
         $.ajax({
             type: "GET",
@@ -44,7 +44,7 @@ APP.camera_settings = (function($) {
 
         saveStatusElem = $('#save-status');
 
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text(_t("Saving..."));
 
         $('.configs-switch input[type="checkbox"]').each(function() {
             configs[$(this).attr('data-key')] = $(this).prop('checked') ? 'yes' : 'no';
@@ -69,10 +69,10 @@ APP.camera_settings = (function($) {
                 '&switch_on=' + configs["SWITCH_ON"],
             dataType: "json",
             success: function(response) {
-                saveStatusElem.text("Saved");
+                saveStatusElem.text(_t("Saved"));
             },
             error: function(response) {
-                saveStatusElem.text("Error while saving");
+                saveStatusElem.text(_t("Error while saving"));
                 console.log('error', response);
             }
         });

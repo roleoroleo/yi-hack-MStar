@@ -23,7 +23,7 @@ APP.proxy = (function($) {
         let configs = {};
 
         saveStatusElem = $('#save-proxy-status');
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text(_t("Saving..."));
 
         configs["PROXYCHAINS_SERVERS"] = $('input[type="text"][data-key="PROXYCHAINS_SERVERS"]').prop('value');
 
@@ -38,13 +38,13 @@ APP.proxy = (function($) {
             dataType: "json",
             success: function(response) {
                 if (!response || !response.error) {
-                    saveStatusElem.text("Not saved, generic error.");
+                    saveStatusElem.text(_t("Not saved, generic error."));
                 } else {
-                    saveStatusElem.text("Saved");
+                    saveStatusElem.text(_t("Saved"));
                 }
             },
             error: function(response) {
-                saveStatusElem.text("Error while saving");
+                saveStatusElem.text(_t("Error while saving"));
                 console.log('error', response);
             }
         });
@@ -56,17 +56,17 @@ APP.proxy = (function($) {
         let configs = {};
 
         test1StatusElem = $('#test1-proxy-status');
-        test1StatusElem.text("Test in progress...");
+        test1StatusElem.text(_t("Test in progress..."));
         test0StatusElem = $('#test0-proxy-status');
-        test0StatusElem.text("Test in progress...");
+        test0StatusElem.text(_t("Test in progress..."));
         $('textarea#TEST_WITH_PROXY').prop('value', '');
         $('textarea#TEST_WITHOUT_PROXY').prop('value', '');
 
         configs["PROXYCHAINS_SERVERS"] = $('input[type="text"][data-key="PROXYCHAINS_SERVERS"]').prop('value');
 
         if (configs["PROXYCHAINS_SERVERS"] == "") {
-            test1StatusElem.text("Not tested");
-            test0StatusElem.text("Not tested");
+            test1StatusElem.text(_t("Not tested"));
+            test0StatusElem.text(_t("Not tested"));
             return;
         }
 
@@ -76,9 +76,9 @@ APP.proxy = (function($) {
             dataType: "json",
             success: function(response) {
                 if (!response || !response.error) {
-                    test1StatusElem.text("Generic error.");
+                    test1StatusElem.text(_t("Generic error."));
                 } else {
-                    test1StatusElem.text("Test completed");
+                    test1StatusElem.text(_t("Test completed"));
                 }
 
                 $.each(response, function(key, state) {
@@ -87,7 +87,7 @@ APP.proxy = (function($) {
                 });
             },
             error: function(response) {
-                test1StatusElem.text("Error while testing");
+                test1StatusElem.text(_t("Error while testing"));
                 console.log('error', response);
             }
         });
@@ -97,9 +97,9 @@ APP.proxy = (function($) {
             dataType: "json",
             success: function(response) {
                 if (!response || !response.error) {
-                    test0StatusElem.text("Generic error.");
+                    test0StatusElem.text(_t("Generic error."));
                 } else {
-                    test0StatusElem.text("Test completed");
+                    test0StatusElem.text(_t("Test completed"));
                 }
 
                 $.each(response, function(key, state) {
@@ -108,7 +108,7 @@ APP.proxy = (function($) {
                 });
             },
             error: function(response) {
-                test0StatusElem.text("Error while testing");
+                test0StatusElem.text(_t("Error while testing"));
                 console.log('error', response);
             }
         });
@@ -116,7 +116,7 @@ APP.proxy = (function($) {
 
     function updateProxyPage() {
         loadingStatusElem = $('#loading-proxy-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text(_t("Loading..."));
 
         $.ajax({
             type: "GET",

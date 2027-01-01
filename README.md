@@ -82,7 +82,7 @@ This custom firmware contains features replicated from the [yi-hack-MStar](https
   - Timelapse feature
   - MQTT events - Motion detection and baby crying detection through mqtt protocol.
   - MQTT configuration
-  - Web server - web configuration interface.
+  - Web server - web configuration interface (English and German).
   - SSH server - dropbear.
   - Telnet server - busybox.
   - FTP server.
@@ -113,6 +113,15 @@ This custom firmware contains features replicated from the [yi-hack-MStar](https
   - Google Drive synchronization - https://github.com/roleoroleo/yi-hack-MStar.gdrive
   - Microsoft OneDrive synchronization - https://github.com/denven/yihack-onedrive-uploader  
   - rsync synchronization thanks to @hetzbh - https://github.com/hetzbh/yi-cams-backup
+
+## Translating the web interface
+English is the source language: the texts are in the pages and in the js files. The translations are in `src/www/httpd/htdocs/js/lang`.
+
+To add a language:
+- Copy `de.json` to `<code>.json` (e.g. `fr.json`) and translate the text on the right side of each line.
+- Add the language to `LANGUAGES` in `src/www/httpd/htdocs/js/i18n.js`.
+
+A text without a translation is shown in English. If you add a text in a js file, wrap it in `_t("...")`.
 
 ## RTSP Server
 I wrote a daemon that reads the video stream directly from the kernel driver memory and sends it to an application based on live555.
