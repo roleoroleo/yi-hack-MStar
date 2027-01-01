@@ -215,6 +215,29 @@ li.nav-elem-right {
     float: right
 }
 
+#language-switcher {
+    -webkit-appearance: auto;
+    appearance: auto;
+    width: auto;
+    height: auto;
+    margin: 12px 8px;
+    padding: 4px;
+    border: 0;
+    background-color: transparent;
+    color: #757575;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#language-switcher option {
+    background-color: #fff;
+    color: #222;
+}
+
+[data-theme="dark"] #language-switcher {
+    color: #ccc;
+}
+
 /* The switch - the box around the slider */
 .switch {
     position: relative;

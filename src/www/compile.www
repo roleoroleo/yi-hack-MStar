@@ -19,7 +19,7 @@ cd $SCRIPT_DIR
 mkdir -p ./_install/www/cgi-bin
 mkdir -p ./_install/www/img
 mkdir -p ./_install/www/css
-mkdir -p ./_install/www/js
+mkdir -p ./_install/www/js/lang
 mkdir -p ./_install/www/pages
 ln -s /tmp/sd/record ./_install/www/record
 
@@ -31,9 +31,10 @@ rm ./_install/www/css/tmp.css
 
 echo "Compressing JS files..."
 cp ./httpd/htdocs/js/jquery.min.js ./_install/www/js/jquery.min.js
-cat ./httpd/htdocs/js/utils.js ./httpd/htdocs/js/app.js ./httpd/htdocs/js/modules/*.js > ./_install/www/js/tmp.js
+cat ./httpd/htdocs/js/utils.js ./httpd/htdocs/js/i18n.js ./httpd/htdocs/js/app.js ./httpd/htdocs/js/modules/*.js > ./_install/www/js/tmp.js
 yui-compressor --type js -o ./_install/www/js/all.js ./_install/www/js/tmp.js
 rm ./_install/www/js/tmp.js
+cp ./httpd/htdocs/js/lang/*.json ./_install/www/js/lang/
 
 echo "Compressing HTML files..."
 

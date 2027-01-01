@@ -136,8 +136,8 @@ String.prototype.format = function() {
                         }
 
                         subst = (td > 0) ?
-                            String.format('%dd %dh %dm %ds', td, th, tm, ts) :
-                            String.format('%dh %dm %ds', th, tm, ts);
+                            String.format(_t('%dd %dh %dm %ds'), td, th, tm, ts) :
+                            String.format(_t('%dh %dm %ds'), th, tm, ts);
 
                         break;
 

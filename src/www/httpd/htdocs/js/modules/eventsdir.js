@@ -38,7 +38,7 @@ APP.eventsdir = (function($) {
 
     function fetchConfigs() {
         loadingStatusElem = $('#loading-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text(_t("Loading..."));
 
         $.ajax({
             type: "GET",
@@ -71,7 +71,7 @@ APP.eventsdir = (function($) {
 
         saveStatusElem = $('#save-status');
 
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text(_t("Saving..."));
 
         $('.configs-switch input[type="checkbox"]').each(function() {
             configs[$(this).attr('data-key')] = $(this).prop('checked') ? 'yes' : 'no';
@@ -90,10 +90,10 @@ APP.eventsdir = (function($) {
             data: JSON.stringify(configs),
             dataType: "json",
             success: function(response) {
-                saveStatusElem.text("Saved");
+                saveStatusElem.text(_t("Saved"));
             },
             error: function(response) {
-                saveStatusElem.text("Error while saving");
+                saveStatusElem.text(_t("Error while saving"));
                 console.log('error', response);
             }
         });
@@ -107,17 +107,17 @@ APP.eventsdir = (function($) {
             url: 'cgi-bin/eventsdir.sh',
             dataType: "json",
             success: function(data) {
-                html += "<tr><td><b>Date & time</b></td>";
-                html += "<td><b>Directory name</b></td>";
-                html += "<td><b>Delete directory</b></td></tr>";
+                html += "<tr><td><b>" + _t("Date & time") + "</b></td>";
+                html += "<td><b>" + _t("Directory name") + "</b></td>";
+                html += "<td><b>" + _t("Delete directory") + "</b></td></tr>";
                 if (data.records.length == 0) {
-                    html += "<tr><td>No events</td><td></td></tr>";
+                    html += "<tr><td>" + _t("No events") + "</td><td></td></tr>";
                 } else {
                     for (var i = 0; i < data.records.length; i++) {
                         var record = data.records[i];
-                        html += "<tr><td>" + record.datetime + "</td>";
+                        html += "<tr><td>" + record.datetime.replace("Date:", _t("Date:")).replace("Time:", _t("Time:")) + "</td>";
                         html += "<td><a href=\"?page=eventsfile&dirname=" + record.dirname + "\">" + record.dirname + "</a></td>";
-                        html += "<td><input class=\"button-primary\" type=\"button\" id=\"button-delete-" + record.dirname + "\" value=\"Delete\"/></td></tr>";
+                        html += "<td><input class=\"button-primary\" type=\"button\" id=\"button-delete-" + record.dirname + "\" value=\"" + _t("Delete") + "\"/></td></tr>";
                     }
                 }
                 html += "</tbody></table>";
